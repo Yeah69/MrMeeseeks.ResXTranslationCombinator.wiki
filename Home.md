@@ -36,6 +36,50 @@ The Github Action of this project searches for default ResX files. Following ste
 3. automatic and override files are combined into combined files. Prioticing the override value (if existent) or else falling back to the automatic value.
 4. An empty template file for overrides is created
 
+## Sample workflow
+
+```yml
+name: Create translation pull request
+
+# Controls when the action will run. Triggers the workflow on push or pull request
+# events but only if resx files where involved
+on:
+  push:
+    paths:
+    - '**.resx'
+
+# GitHub automatically creates a GITHUB_TOKEN secret to use in your workflow.
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v2
+
+      # Translate and combine ResX files
+      - name: Translation and Combination
+        id: translator
+        uses: Yeah69/MrMeeseeks.ResXTranslationCombinator@v1.0.0
+        with:
+          # Take root directory of the repository as directory to search for the ResX files
+          dir: ${{ './' }}
+          # The authentication key of the DeepL API access
+          auth: ${{ secrets.DEEPL_API_AUTH_KEY }}
+
+      - name: create-pull-request
+        uses: peter-evans/create-pull-request@v3.9.2
+        with:
+          title: '${{ steps.translator.outputs.summary-title }}'
+          commit-message: '${{ steps.translator.outputs.summary-details }}'
+```
+
+This workflow triggers the translation combination action whenever a commit got pushed onto the repository, which contained changes in ResX files.
+The sole input parameter which needs to be set up is the DeepL API authentication key. You should do that as a secret, see https://docs.github.com/en/actions/reference/encrypted-secrets.
+The last step creates a pull request which contains all the changes from the combination action.
+
 ## Remarks
 
 * The set of the combined files (and the default file) are intended to be used as the localization for your application.
