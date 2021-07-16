@@ -66,6 +66,12 @@ This workflow triggers the translation combination action whenever a commit got 
 The sole input parameter which needs to be set up is the DeepL API authentication key. You should do that as a secret, see https://docs.github.com/en/actions/reference/encrypted-secrets.
 The last step creates a pull request which contains all the changes from the combination action.
 
+## Samples
+
+### Initial creation of default file
+
+
+
 ## Remarks
 
 * The set of the combined files (and the default file) are intended to be used as the localization for your application.
