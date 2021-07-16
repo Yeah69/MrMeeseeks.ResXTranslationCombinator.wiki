@@ -103,6 +103,11 @@ You can also override a language which isn't supported by the translation provid
 Note that there is no automatic file this time.
 If some of the values are left out, the combined file will still be created, but the values will be left blank.
 
+### Sample project
+
+If you want to see this project (and another one; https://github.com/Yeah69/MrMeeseeks.ResXToViewModelGenerator) in action in a full sample project have a look into:
+https://github.com/Yeah69/MrMeeseeks.ResXLocalizationSample
+
 ## Remarks
 
 * The set of the combined files (and the default file) are intended to be used as the localization for your application.
