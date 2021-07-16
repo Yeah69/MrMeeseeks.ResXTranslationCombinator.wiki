@@ -7,26 +7,12 @@ Welcome to the MrMeeseeks.ResXTranslationCombinator wiki!
 - An auth key for the DeepL API
 
 ## Definitions
-
-- ResX file family
-  - Definition: default file
-    - naming pattern: "[name].resx"
-    - created by the user (you)
-    - defines the keys which should be included in all other ResX files
-    - the values are used for the automatic translations
-  - Definition: automatic file
-    - naming pattern: "[name].[languageCode].a.resx"
-    - created by this project (MrMeeseeks.ResXTranslationCombinator)
-    - its values are the automatic (machine/DeepL) translations of the default file's values with the same key using the target language defined by the [languageCode]
-  - Definition: combined file
-    - naming pattern: "[name].[languageCode].o.resx"
-    - created by the user (you)
-    - optional, if existent it will be considered
-    - meant for language experts or linguist to override automatic translations if necessary
-  - Definition: override file
-    - naming pattern: "[name].[languageCode].resx"
-    - created by this project (MrMeeseeks.ResXTranslationCombinator)
-    - values take the value from the override file (if the override file exists and has an non-empty value for the corresponding key) or fallback to the value from the automatic file
+The ResX file family definition:
+| | default file | automatic file | override file | combined file |
+| --- | --- | --- | --- | --- |
+| description | Defines keys which should be included in all other ResX files. And its values are used for the automatic translations. | Its values are the automatic (machine/DeepL) translations of the default file's values with the same key using the target language defined by the [languageCode]. | It is optional (if existent it will be considered). Meant for language experts or linguist to override automatic translations if necessary. | Values take the value from the override file (if the override file exists and has an non-empty value for the corresponding key) or fallback to the value from the automatic file. |
+| naming pattern | [name].resx | [name].[languageCode].a.resx | [name].[languageCode].o.resx | [name].[languageCode].resx |
+| created/edited by | you/developer | MrMeeseeks.ResXTranslationCombinator | you/language expert | MrMeeseeks.ResXTranslationCombinator |
 
 ## How does it work?
 
@@ -62,7 +48,7 @@ jobs:
       # Translate and combine ResX files
       - name: Translation and Combination
         id: translator
-        uses: Yeah69/MrMeeseeks.ResXTranslationCombinator@v1.0.0
+        uses: Yeah69/MrMeeseeks.ResXTranslationCombinator@v69.0.1
         with:
           # Take root directory of the repository as directory to search for the ResX files
           dir: ${{ './' }}
