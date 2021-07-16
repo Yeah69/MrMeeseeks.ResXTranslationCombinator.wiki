@@ -101,6 +101,7 @@ You can also override a language which isn't supported by the translation provid
 ![Third step](https://github.com/Yeah69/MrMeeseeks.ResXTranslationCombinator/blob/main/Doc/LocStep3.png)
 
 Note that there is no automatic file this time.
+If some of the values are left out, the combined file will still be created, but the values will be left blank.
 
 ## Remarks
 
@@ -109,4 +110,5 @@ Note that there is no automatic file this time.
 * The automatic files work like translation caches. Only their missing values are going to be translated.
   * That means if you would like to have a specific value re-translated then just remove that value. If you would like to have the whole localization for a specific language translated, delete the corresponding automatic file.
 * Overriding the automatic translation is designed to be completely on demand. It's great if it isn't necessary. However, if it is still needed point-wise, you have the ability to override precisely.
+  * However, if you want to override an unsupported language, you'll need to manually fill all values
 * Upon generation of the automatic, override and combine files the keys are sorted alphabetically. This'll reduce the diffs of the pull request to the relevant parts only! It'll also prevent unnecessary pull request (nothing changes in resx files) at all!
