@@ -78,6 +78,14 @@ Notice that a template file for override files is automatically generated. Which
 
 ### Overriding values
 
+You won't even have to copy & paste the template file. Just rename the "template" part to the language code which you want to override. A new template file will be generated with the following step. For brevity only the relevant changes are shown:
+
+![First step](https://github.com/Yeah69/MrMeeseeks.ResXTranslationCombinator/blob/main/Doc/LocStep1.png)
+
+What will happen if we add some keys?
+
+### Adding new keys
+
 ## Remarks
 
 * The set of the combined files (and the default file) are intended to be used as the localization for your application.
@@ -85,3 +93,4 @@ Notice that a template file for override files is automatically generated. Which
 * The automatic files work like translation caches. Only their missing values are going to be translated.
   * That means if you would like to have a specific value re-translated then just remove that value. If you would like to have the whole localization for a specific language translated, delete the corresponding automatic file.
 * Overriding the automatic translation is designed to be completely on demand. It's great if it isn't necessary. However, if it is still needed point-wise, you have the ability to override precisely.
+* Upon generation of the automatic, override and combine files the keys are sorted alphabetically. This'll reduce the diffs of the pull request to the relevant parts only! It'll also prevent unnecessary pull request (nothing changes in resx files) at all!
