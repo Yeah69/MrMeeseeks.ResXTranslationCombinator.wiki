@@ -10,7 +10,7 @@ Welcome to the MrMeeseeks.ResXTranslationCombinator wiki!
 The ResX file family definition:
 | | default file | automatic file | override file | combined file |
 | --- | --- | --- | --- | --- |
-| description | Defines keys which should be included in all other ResX files. And its values are used for the automatic translations. | Its values are the automatic (machine/DeepL) translations of the default file's values with the same key using the target language defined by the [languageCode]. | It is optional (if existent it will be considered). Meant for language experts or linguist to override automatic translations if necessary. | Values take the value from the override file (if the override file exists and has an non-empty value for the corresponding key) or fallback to the value from the automatic file. |
+| description | Defines keys which should be included in all other ResX files. And its values are used for the automatic translations. | Its values are the automatic machine translations of the default file's values with the same key using the target language defined by the [languageCode]. | It is optional (if existent it will be considered). Meant for language experts or linguist to override automatic translations if necessary. | Values take the value from the override file (if the override file exists and has an non-empty value for the corresponding key) or fallback to the value from the automatic file. |
 | naming pattern | [name].resx | [name].[languageCode].a.resx | [name].[languageCode].o.resx | [name].[languageCode].resx |
 | created/edited by | you/developer | MrMeeseeks.ResXTranslationCombinator | you/language expert | MrMeeseeks.ResXTranslationCombinator |
 
@@ -18,11 +18,13 @@ The ResX file family definition:
 
 The Github Action of this project searches for default ResX files. Following steps are executed per default file:
 1. the already existing automatic and override files are collected
-2. missing values in automatic files are filled by automatic translations of the corresponding value in default file using the DeepL API
+2. missing values in automatic files are filled by automatic translations of the corresponding value in default file using the translation provider
 3. automatic and override files are combined into combined files. Prioticing the override value (if existent) or else falling back to the automatic value.
 4. An empty template file for overrides is created
 
 ## Sample workflow
+
+It is adviced to use this step in combination with a step which creates a pull request from the changes. Then the changes during the combination step will be commited and a pull requested.
 
 ```yml
 name: Create translation pull request
@@ -85,6 +87,20 @@ You won't even have to copy & paste the template file. Just rename the "template
 What will happen if we add some keys?
 
 ### Adding new keys
+
+New additions won't bloat the diff of the pull request which'll be as big as the following diagram shows (besides the omitted languages of course): 
+
+![Second step](https://github.com/Yeah69/MrMeeseeks.ResXTranslationCombinator/blob/main/Doc/LocStep2.png)
+
+Same goes for deletions which won't be documented here.
+
+### Overriding unsupported languages
+
+You can also override a language which isn't supported by the translation provider (in this case of this project DeepL) at all. However, then all values have to be translated manually in the override file:
+
+![Third step](https://github.com/Yeah69/MrMeeseeks.ResXTranslationCombinator/blob/main/Doc/LocStep3.png)
+
+Note that there is no automatic file this time.
 
 ## Remarks
 
