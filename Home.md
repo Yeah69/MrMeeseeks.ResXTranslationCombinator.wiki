@@ -70,7 +70,13 @@ The last step creates a pull request which contains all the changes from the com
 
 ### Initial creation of default file
 
+Initially you would only need to create a default file and fill it with the initial keys and the corresponding values in a language (supported by DeepL) of your choice. The result will look like that (for brevity only English and German are shown): 
 
+![Initial step](https://github.com/Yeah69/MrMeeseeks.ResXTranslationCombinator/blob/main/Doc/LocStep0.png)
+
+Notice that a template file for override files is automatically generated. Which we'll use in the next step.
+
+### Overriding values
 
 ## Remarks
 
