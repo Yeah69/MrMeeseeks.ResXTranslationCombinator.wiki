@@ -4,7 +4,7 @@ Welcome to the MrMeeseeks.ResXTranslationCombinator wiki!
 
 - ResX default file (see Definitions)
   - Where values are of a language of your choice, which DeepL supports
-- An auth key for the DeepL API
+- An auth key for the DeepL API (you'll need an account for that)
 
 ## Definitions
 The ResX file family definition:
