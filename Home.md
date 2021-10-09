@@ -22,6 +22,32 @@ The Github Action of this project searches for default ResX files. Following ste
 3. automatic and override files are combined into combined files. Prioticing the override value (if existent) or else falling back to the automatic value.
 4. An empty template file for overrides is created
 
+## Inputs & outputs of the github action
+
+```yml
+inputs:
+  dir:
+    description: 'The root directory to work from. Example, "path/to/code".'
+    required: false
+    default: '.'
+  auth:
+    description: 'Auth key for your DeepL API access.'
+    required: true
+  excludes-regex:
+    description: 'Regex for names of default ResX files in order to decide whether to exclude file from processing.'
+    required: false
+    default: ''
+  data-copies-regex:
+    description: 'Regex for names of default ResX files whose data should be copied instead of translated.'
+    required: false
+    default: ''
+outputs:
+  summary-title:
+    description: 'The title of the commit for the pull request.'
+  summary-details:
+    description: 'The summary details of the commit for the pull request.'
+```
+
 ## Sample workflow
 
 It is adviced to use this step in combination with a step which creates a pull request from the changes. Then the changes during the combination step will be commited and a pull requested.
